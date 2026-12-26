@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF6F0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="SPRACHKURS_2002">
+<title>SPRACHKURS_2002 · Deutsch lernen ohne Stress</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF6F0;--grid:#EBE3D9;--ink:#2E2926;--red:#C0392B;--c0:#F9EBD2;--c1:#DCECE2;--c2:#E6E0F0;--c3:#F7DDD2}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;font-weight:500;color:var(--ink);background:var(--bg);
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;padding-bottom:76px}
+h1,h2,h3,.brand b,.stop,.big{font-family:"Plus Jakarta Sans",Inter,sans-serif}
+header{background:var(--bg);border-bottom:2px solid var(--ink);padding:max(10px,env(safe-area-inset-top)) 14px 10px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.brand b{display:block;font-size:1.25rem;font-weight:800}.brand small{font-size:.75rem}
+select{font:inherit;font-weight:700;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:10px;padding:6px 8px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;background:#fff;border-top:2px solid var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;font:inherit;font-size:.68rem;font-weight:700;color:var(--ink);background:none;border:0;padding:8px 1px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+nav button span{font-size:1.2rem;line-height:1.2}
+nav button.on{background:var(--c0);box-shadow:inset 0 3px 0 var(--red)}
+@media (min-width:760px){body{padding-bottom:0}
+ nav{position:sticky;top:0;bottom:auto;border-top:0;border-bottom:2px solid var(--ink);justify-content:center}
+ nav button{flex:none;flex-direction:row;font-size:.9rem;padding:12px 16px;gap:8px}}
+main{max-width:860px;margin:0 auto;padding:16px}
+section{display:none}section.on{display:block}
+h2{font-size:1.5rem;font-weight:800;margin:6px 0 14px}
+.card{border:2px solid var(--ink);border-radius:14px;padding:14px;margin:0 0 14px;background:var(--c0)}
+.c0{background:var(--c0)}.c1{background:var(--c1)}.c2{background:var(--c2)}.c3{background:var(--c3)}
+.btn{font:inherit;font-weight:700;color:#fff;border:2px solid var(--ink);background:var(--ink);border-radius:10px;padding:7px 13px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.o{background:#fff;color:var(--ink)}.btn:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.de{direction:ltr;unicode-bidi:isolate;text-align:left}
+.n{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:8px;background:var(--ink);color:#fff;font-weight:800;font-size:.85rem;margin-inline-end:8px;direction:ltr}
+.lv{display:inline-block;border:2px solid var(--ink);border-radius:6px;padding:0 6px;font-size:.72rem;font-weight:800;background:#fff;margin-inline-start:6px;vertical-align:middle}
+.exp{font-size:.9rem;margin:6px 0 12px}
+.q{margin:10px 0;line-height:2.4}
+input.blank{width:7em;font:inherit;font-weight:700;text-align:center;direction:ltr;color:var(--ink);border:0;border-bottom:2px solid var(--ink);background:rgba(255,255,255,.8);padding:2px 4px;margin:0 3px}
+.good{background:#C9E8D3!important}.bad{background:#F5C9C3!important}
+.fb{font-weight:800;font-size:.9rem}.fb.w{color:var(--red)}
+.bar{height:12px;border:2px solid var(--ink);border-radius:8px;background:#fff;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--red)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.grid .card,.cta{margin:0;text-align:start;font:inherit;font-weight:800;cursor:pointer;color:var(--ink)}
+.cta{display:block;width:100%;margin-bottom:14px;padding:18px}.big{font-size:1.4rem;font-weight:800}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.stats div{flex:1;min-width:110px;border:2px solid var(--ink);border-radius:12px;background:#fff;padding:8px 10px}
+.stats b{display:block;font-size:1.4rem;font-family:"Plus Jakarta Sans",sans-serif}
+.stop{font-size:1.15rem;font-weight:800;margin:20px 0 10px}.stop .x{color:var(--red);margin-inline-end:6px}.stop s{text-decoration-color:var(--red);text-decoration-thickness:2px}
+.alt{display:flex;gap:6px;align-items:flex-start}.alt .t{flex:1}.mean{font-size:.9rem;margin-top:2px}.note{font-size:.82rem;opacity:.8}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.chip{font:inherit;font-weight:700;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);padding:5px 14px;cursor:pointer}.chip.on{background:var(--ink);color:#fff}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.vid video,.vid iframe{width:100%;aspect-ratio:16/9;border:2px solid var(--ink);border-radius:10px;background:#fff;margin-top:8px}
+#paper{background:var(--bg);border:2px solid var(--ink);border-radius:6px;padding:20px;max-width:794px}
+#paper h3{margin:18px 0 6px;font-size:1.1rem}
+.nd{display:flex;gap:18px;margin:12px 0;flex-wrap:wrap}.nd span{flex:1;min-width:120px;border-bottom:2px solid var(--ink);padding-bottom:2px}
+.k{display:none;color:var(--red);font-weight:800}.show .k{display:inline}
+input.free{width:100%;font:inherit;border:0;border-bottom:2px solid var(--ink);background:transparent;color:var(--ink);padding:6px 2px;margin-top:6px}
+textarea.ruled{width:100%;font:inherit;color:var(--ink);border:2px solid var(--ink);border-radius:8px;padding:8px;line-height:28px;min-height:150px;background:repeating-linear-gradient(transparent,transparent 27px,var(--grid) 28px);background-color:#fff}
+.f label{display:block;font-weight:700;margin:10px 0 4px}
+.f input,.f select,.f textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:10px;padding:9px}
+.f textarea{min-height:84px;resize:vertical}.f .btn{margin-top:14px}
+.st{font-weight:800;margin:10px 0 0}.st.e{color:var(--red)}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}.url{word-break:break-all;font-size:.9rem}
+@page{size:A4;margin:14mm}
+@media print{
+ body{background:#fff!important;padding:0}
+ body *{visibility:hidden}
+ #paper,#paper *{visibility:visible}
+ #paper{position:absolute;left:0;top:0;width:100%;max-width:none;border:0;background:var(--bg)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .np{display:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><b>SPRACHKURS_2002</b><small>@sprachkurs_2002</small></div>
+ <select id="langSel" aria-label="Language"></select>
+</header>
+<nav id="nav"></nav>
+<main>
+ <section id="today"></section>
+ <section id="daily">
+  <h2 data-i="dailyT"></h2>
+  <div class="chips" id="lvChips2"></div>
+  <div class="ctl">
+   <button class="btn" id="newBtn" data-i="newSheet"></button>
+   <button class="btn o" id="backBtn" data-i="backDaily"></button>
+   <label><input type="checkbox" id="keyChk"> <span data-i="key"></span></label>
+   <button class="btn o" id="allBtn" data-i="checkAll"></button>
+   <button class="btn" id="printBtn" data-i="print"></button>
+  </div>
+  <p><b id="sc"></b> <b id="msgDone" style="color:var(--red)"></b></p>
+  <div id="paper"></div>
+ </section>
+ <section id="topics"><h2 data-i="topics"></h2><div id="topicList"></div></section>
+ <section id="slang"><h2 data-i="slang"></h2><div class="chips" id="slangChips"></div><div id="slangList"></div></section>
+ <section id="vid"><h2 data-i="vid"></h2><div class="chips" id="vidChips"></div><div id="vidList"></div></section>
+ <section id="zoom"><h2 data-i="zoom"></h2><div id="zoomList"></div></section>
+ <section id="rec"><h2>Recordings checklist</h2><div id="recList"></div></section>
+</main>
+<script>
+/* ===================== 1. CONFIG: edit links here ===================== */
+const CONFIG = {
+  handle: "@sprachkurs_2002",
+  channelUrl: "https://www.tiktok.com/@sprachkurs_2002",   // change if your page lives elsewhere
+  hubUrl: "https://anastasia-k47.github.io",
+  communityUrl: "https://tiktok.me/group/ZGd46fWEM/",       // TikTok community group
+  waitlistEndpoint: "https://formspree.io/f/mqpbydbd",      // Formspree endpoint for the Zoom group waitlist
+  /* YOUR OWN VOICE: put your recordings in this folder next to index.html (e.g. audio/ich-verstehe-nur-bahnhof.mp3).
+     Open the app with #recordings at the end of the URL to see the exact file names you need.
+     Anything without a recording falls back to the computer voice. Set ownVoice to false to always use the computer voice. */
+  ownVoice: true,
+  audioFolder: "audio/",
+  audioExt: "mp3",
+  /* Computer voice (only used when there is no recording): optional part of a voice name, e.g. "Anna" or "Google Deutsch".
+     Which voices exist depends on each device, so students can also pick their own voice on the Today page. */
+  voiceName: ""
+};
+/* PRONUNCIATION FIXES for the computer voice: English words are respelled the way a German voice reads them correctly. */
+const PRONUNCIATION = { "happy":"häppi", "busy":"bisi", "total":"totaal" };
+
+/* ===================== 2. GRAMMAR_BANK =====================
+   One block per topic. lvl = A2 | B1 | B2. drill:true = used for Part 3 (articles & prepositions).
+   items: s = sentence with ____ for the blank, a = main answer (case ignored),
+          ok = optional list of other answers that also count as correct (e.g. ok:["finde"]).
+   exp = short note in [de,en,ar,ru,tr,es,fr] order. Add items or topics freely: the daily sheet picks them up automatically. */
+const GRAMMAR_BANK = [
+ {id:"seit", title:"SEIT oder SEID?", lvl:"A2", items:[
+  {s:"Wo ____ ihr gestern gewesen?",a:"seid"},{s:"Ich lerne ____ zwei Jahren Deutsch.",a:"seit"},{s:"____ ihr bereit für den Test?",a:"Seid"},
+  {s:"____ wann wohnst du in Berlin?",a:"Seit"},{s:"Wir warten schon ____ einer Stunde.",a:"seit"},{s:"Ihr ____ heute sehr leise.",a:"seid"}],
+  exp:["„seit“ nennt den Zeitraum (seit zwei Jahren). „seid“ ist „ihr seid“ von sein.","“seit” = since/for (time). “seid” = you (plural) are, from sein.","«seit» تعني «منذ» للزمن. «seid» تعني «أنتم تكونون» من sein.","«seit» — «с/уже» (время). «seid» — «вы есть» от sein.","«seit» = -den beri (süre). «seid» = siz …siniz (sein fiilinden).","«seit» = desde/hace (tiempo). «seid» = vosotros sois/estáis (sein).","« seit » = depuis (durée). « seid » = vous êtes (sein)."]},
+ {id:"als", title:"ALS oder WENN?", lvl:"B1", items:[
+  {s:"____ ich Kind war, lebte ich auf dem Land.",a:"Als"},{s:"Ruf mich an, ____ du Zeit hast!",a:"wenn",ok:["sobald","falls"]},{s:"Immer ____ es regnet, nehme ich einen Schirm.",a:"wenn"},
+  {s:"____ ich gestern nach Hause kam, schlief er schon.",a:"Als"},{s:"____ du Hunger hast, koche ich etwas.",a:"Wenn",ok:["Falls","Sobald"]},{s:"Er rief an, ____ ich gerade duschte.",a:"als",ok:["während"]}],
+  exp:["„als“ = ein einmaliges Ereignis in der Vergangenheit. „wenn“ = Gegenwart, Zukunft oder Wiederholung (immer wenn).","“als” = a single event in the past. “wenn” = present, future or repeated events (immer wenn).","«als» لحدث واحد في الماضي. «wenn» للحاضر والمستقبل أو التكرار.","«als» — разовое событие в прошлом. «wenn» — настоящее, будущее или повторение.","«als» = geçmişte tek seferlik olay. «wenn» = şimdi, gelecek ya da tekrar eden durum.","«als» = un hecho único en el pasado. «wenn» = presente, futuro o hechos repetidos.","« als » = un événement unique au passé. « wenn » = présent, futur ou répétition."]},
+ {id:"viel", title:"VIEL oder VIELE?", lvl:"A2", items:[
+  {s:"Ich habe heute ____ Arbeit.",a:"viel"},{s:"Im Park spielen ____ Kinder.",a:"viele",ok:["einige","mehrere"]},{s:"Trinkst du ____ Wasser?",a:"viel"},
+  {s:"Wir haben nicht ____ Zeit.",a:"viel",ok:["genug"]},{s:"Auf der Party waren ____ Leute.",a:"viele",ok:["einige","mehrere"]},{s:"Sie liest ____ Bücher.",a:"viele",ok:["einige","mehrere"]}],
+  exp:["„viel“ + Singular/Unzählbares (viel Wasser). „viele“ + Plural (viele Kinder).","“viel” + singular/uncountable (viel Wasser). “viele” + plural (viele Kinder).","«viel» مع المفرد وما لا يُعَدّ. «viele» مع الجمع.","«viel» — с ед. числом/неисчисляемым. «viele» — с мн. числом.","«viel» = tekil/sayılamaz (viel Wasser). «viele» = çoğul (viele Kinder).","«viel» + singular/incontable. «viele» + plural.","« viel » + singulier/indénombrable. « viele » + pluriel."]},
+ {id:"wer", title:"WER oder WEN?", lvl:"A2", items:[
+  {s:"____ hat das Fenster geöffnet?",a:"Wer"},{s:"____ hast du gestern getroffen?",a:"Wen"},{s:"____ kommt morgen zur Party?",a:"Wer"},
+  {s:"____ besuchst du morgen?",a:"Wen"},{s:"____ hat meinen Kuchen gegessen?",a:"Wer"},{s:"____ rufst du gerade an?",a:"Wen"}],
+  exp:["„wer“ = Nominativ (Subjekt). „wen“ = Akkusativ (Objekt).","“wer” = nominative (subject). “wen” = accusative (object).","«wer» للفاعل (Nominativ). «wen» للمفعول به (Akkusativ).","«wer» — именительный (подлежащее). «wen» — винительный (дополнение).","«wer» = yalın hâl (özne). «wen» = -i hâli (nesne).","«wer» = nominativo (sujeto). «wen» = acusativo (objeto).","« wer » = nominatif (sujet). « wen » = accusatif (objet)."]},
+ {id:"kennen", title:"KENNEN oder WISSEN?", lvl:"A2", items:[
+  {s:"Ich ____ diese Stadt sehr gut.",a:"kenne",ok:["finde"]},{s:"____ du, wie spät es ist?",a:"Weißt"},{s:"Wir ____ die Antwort nicht.",a:"wissen",ok:["kennen"]},
+  {s:"____ du den neuen Lehrer?",a:"Kennst"},{s:"Ich ____ nicht, wo er wohnt.",a:"weiß"},{s:"Er ____ viele Leute hier.",a:"kennt"}],
+  exp:["„kennen“ = Personen, Orte, Dinge kennen. „wissen“ = Fakten wissen.","“kennen” = to know people, places, things. “wissen” = to know facts.","«kennen» لمعرفة الأشخاص والأماكن. «wissen» لمعرفة المعلومات.","«kennen» — знать людей, места. «wissen» — знать факты.","«kennen» = kişi/yer tanımak. «wissen» = bir bilgiyi bilmek.","«kennen» = conocer personas/lugares. «wissen» = saber datos.","« kennen » = connaître (personnes, lieux). « wissen » = savoir (faits)."]},
+ {id:"von", title:"VON oder AUS?", lvl:"A2", drill:true, items:[
+  {s:"Er kommt ursprünglich ____ Italien.",a:"aus"},{s:"Das ist das Buch ____ meinem Bruder.",a:"von"},{s:"Ich nehme die Milch ____ dem Kühlschrank.",a:"aus"},
+  {s:"Die Nachricht ist ____ meiner Mutter.",a:"von"},{s:"Sie trinkt Tee ____ einer Tasse.",a:"aus"},{s:"Der Ring ist ____ Gold.",a:"aus"}],
+  exp:["„von“ = Person/Besitz (von meinem Bruder). „aus“ = Herkunftsort oder Material (aus Italien, aus Holz).","“von” = from a person / belonging to (von meinem Bruder). “aus” = from a place or material (aus Italien, aus Holz).","«von» لمن (شخص/ملكية). «aus» للمكان الأصلي أو المادة (aus Italien, aus Holz).","«von» — от/чей (человек, принадлежность). «aus» — из (место, материал).","«von» = birinden/…ın (kişi, aitlik). «aus» = …den (yer, malzeme).","«von» = de (persona, posesión). «aus» = de (lugar de origen, material).","« von » = de (personne, appartenance). « aus » = de/provenant de (lieu, matière)."]},
+ {id:"zu", title:"ZU oder NACH?", lvl:"A2", drill:true, items:[
+  {s:"Ich gehe jetzt ____ Hause.",a:"nach"},{s:"Fährst du heute ____ Arzt?",a:"zum",ok:["zu dem"]},{s:"Wir reisen im Sommer ____ Spanien.",a:"nach"},
+  {s:"Ich muss noch ____ Bäcker.",a:"zum",ok:["zu dem"]},{s:"Gehst du ____ Fuß?",a:"zu"},{s:"Er fliegt morgen ____ Berlin.",a:"nach"}],
+  exp:["„nach“ + Städte/Länder ohne Artikel und „nach Hause“. „zu“ + Personen/Orte (zum Arzt, zur Schule).","“nach” + cities/countries without article and “nach Hause”. “zu” + people/places (zum Arzt, zur Schule).","«nach» مع المدن والدول بلا أداة و«nach Hause». «zu» مع الأشخاص والأماكن (zum Arzt).","«nach» — города/страны без артикля и «nach Hause». «zu» — к людям/местам (zum Arzt).","«nach» = artikelsiz şehir/ülke ve «nach Hause». «zu» = kişi/yer (zum Arzt).","«nach» + ciudades/países sin artículo y «nach Hause». «zu» + personas/lugares (zum Arzt).","« nach » + villes/pays sans article et « nach Hause ». « zu » + personnes/lieux (zum Arzt)."]},
+ {id:"artikel", title:"DER, DIE oder DAS?", lvl:"A2", drill:true, items:[
+  {s:"____ Tisch ist aus Holz.",a:"Der",ok:["Dieser","Mein","Ein"]},{s:"____ Lampe ist sehr hell.",a:"Die",ok:["Diese","Meine","Eine"]},{s:"____ Fenster ist noch offen.",a:"Das",ok:["Dieses","Mein","Ein"]},
+  {s:"____ Sonne scheint heute sehr warm.",a:"Die"},{s:"Wo liegt ____ Schlüssel?",a:"der",ok:["mein","dein","unser"]},{s:"____ Musik ist viel zu laut.",a:"Die",ok:["Diese","Deine","Meine"]}],
+  exp:["der = maskulin, die = feminin, das = neutral. Lerne das Nomen immer mit Artikel.","der = masculine, die = feminine, das = neuter. Always learn a noun with its article.","der مذكر، die مؤنث، das محايد. تعلّم الاسم دائمًا مع أداته.","der — мужской, die — женский, das — средний род. Учи слово сразу с артиклем.","der = eril, die = dişil, das = nötr. İsmi hep artikeliyle öğren.","der = masculino, die = femenino, das = neutro. Aprende el sustantivo con su artículo.","der = masculin, die = féminin, das = neutre. Apprends toujours le nom avec son article."]}
+];
+
+/* ===================== 3. SLANG_BANK ("STOP ONLY SAYING") =====================
+   say = basic phrase, lvl = level. Each item: [German alternative, [en,ar,ru,tr,es,fr] meaning, [noteDe, noteEn]]. */
+const SLANG_BANK = [
+ {say:"Ich verstehe nicht", lvl:"A2", items:[
+  ["Ich verstehe nur Bahnhof!",["It's all Greek to me!","لا أفهم شيئًا!","Я ничего не понимаю!","Hiçbir şey anlamıyorum!","¡No entiendo ni una palabra!","Je n'y comprends rien !"],["Idiom, locker.","Idiom, casual."]],
+  ["Das ist mir zu hoch.",["That's over my head.","هذا فوق مستوى فهمي.","Это выше моего понимания.","Bu benim için çok zor.","Eso me queda grande.","Ça me dépasse."],["Höflicher, bei schwerem Stoff.","Politer, for hard topics."]],
+  ["Da komme ich nicht mit.",["I can't keep up.","لا أستطيع المواكبة.","Я не успеваю за ходом.","Yetişemiyorum.","No puedo seguir el ritmo.","Je ne suis pas."],["Wenn es zu schnell geht.","When the pace is too fast."]]]},
+ {say:"Das ist teuer", lvl:"A2", items:[
+  ["Das ist ganz schön happig!",["That's pretty steep!","هذا باهظ جدًا!","Ничего себе цена!","Bu baya pahalı!","¡Eso es bastante caro!","C'est plutôt salé !"],["Umgangssprachlich.","Colloquial."]],
+  ["Das geht ins Geld.",["That adds up fast.","هذا يكلّف الكثير.","Это влетает в копеечку.","Bu çok masraf yapar.","Eso se paga caro.","Ça coûte vite cher."],["Wenn sich Kosten summieren.","When costs add up."]],
+  ["Das ist nicht gerade billig.",["That's not exactly cheap.","هذا ليس رخيصًا تمامًا.","Это не совсем дёшево.","Pek ucuz sayılmaz.","No es precisamente barato.","Ce n'est pas vraiment donné."],["Neutral, höflich.","Neutral and polite."]]]},
+ {say:"Ich freue mich", lvl:"A2", items:[
+  ["Ich freu mich riesig!",["I'm so excited!","أنا سعيد جدًا!","Я безумно рад(а)!","Çok seviniyorum!","¡Me hace muchísima ilusión!","Je suis super content(e) !"],["Gesprochen, sehr herzlich.","Spoken and warm."]],
+  ["Ich bin total happy!",["I'm totally happy!","أنا سعيد تمامًا!","Я абсолютно счастлив(а)!","Çok mutluyum!","¡Estoy feliz!","Je suis trop content(e) !"],["Jugendsprache.","Casual, youth speech."]],
+  ["Das macht mich glücklich.",["That makes me happy.","هذا يسعدني.","Это делает меня счастливым.","Bu beni mutlu ediyor.","Eso me hace feliz.","Ça me rend heureux."],["Neutral, auch schriftlich.","Neutral, works in writing."]]]},
+ {say:"Ich bin beschäftigt", lvl:"B1", items:[
+  ["Ich bin im Stress.",["I'm stressed and swamped.","أنا تحت ضغط.","Я в запаре.","Yoğunum, stres altındayım.","Estoy agobiado/a.","Je suis stressé(e)."],["Wenn es zu viel wird.","When it gets too much."]],
+  ["Ich habe viel um die Ohren.",["I have a lot on my plate.","لدي الكثير من المهام.","У меня куча дел.","Çok işim var.","Tengo mucho lío.","J'ai beaucoup à faire."],["Beliebtes Idiom.","Popular idiom."]],
+  ["Ich bin gerade busy.",["I'm busy right now.","أنا مشغول الآن.","Я сейчас занят(а).","Şu an meşgulüm.","Ahora estoy liado/a.","Je suis occupé(e) là."],["Denglisch, locker.","Casual Denglish."]]]},
+ {say:"Mir ist egal", lvl:"B1", items:[
+  ["Das ist mir wurscht.",["I couldn't care less.","لا يهمني إطلاقًا.","Мне наплевать.","Umurumda değil.","Me da igual.","Je m'en fiche."],["Sehr locker.","Very casual."]],
+  ["Mir ist alles recht.",["Anything works for me.","كل شيء مناسب لي.","Меня всё устраивает.","Bana uyar.","Todo me parece bien.","Tout me convient."],["Freundlich, flexibel.","Friendly, flexible."]],
+  ["Das spielt keine Rolle.",["It doesn't matter.","هذا لا يهم.","Это не имеет значения.","Önemli değil.","No importa.","Ça n'a pas d'importance."],["Neutral.","Neutral."]]]}
+];
+
+/* ===================== 4. SPEAKING_PROMPTS (Part 4, German only) ===================== */
+const SPEAKING_PROMPTS = [
+ {lvl:"A2", de:"Beschreibe deinen Tag: Was machst du morgens, mittags und abends?"},
+ {lvl:"A2", de:"Du bist im Restaurant. Was bestellst du und warum?"},
+ {lvl:"A2", de:"Stell dir deine Familie oder deine besten Freunde vor."},
+ {lvl:"B1", de:"Erzähle von einem Erlebnis, das du nie vergessen wirst. Benutze „als“ und „wenn“."},
+ {lvl:"B1", de:"Was machst du, wenn du Stress hast? Gib Tipps für ein entspanntes Leben."},
+ {lvl:"B1", de:"Beschreibe deine Traumreise: Wohin fährst du und was machst du dort?"},
+ {lvl:"B2", de:"Sollte man in der Schule mehr Zeit für Sprachen haben? Gib deine Meinung mit Argumenten."},
+ {lvl:"B2", de:"Wie hat das Internet das Lernen verändert? Nenne Vor- und Nachteile."},
+ {lvl:"B2", de:"Beschreibe ein Problem im Alltag und schlage eine Lösung vor."}
+];
+
+/* ===================== 5. VIDEOS =====================
+   cat: "gram" or "pron". url: EMBED url (https://www.youtube.com/embed/ID) or local .mp4 path. "" = placeholder. */
+const VIDEOS = [
+ {cat:"pron", title:{de:"Aussprache: ä, ö, ü", en:"Pronunciation: ä, ö, ü"}, url:""},
+ {cat:"pron", title:{de:"Aussprache: ch und sch", en:"Pronunciation: ch and sch"}, url:""},
+ {cat:"gram", title:{de:"Grammatik: der, die, das", en:"Grammar: der, die, das"}, url:""},
+ {cat:"gram", title:{de:"Grammatik: als oder wenn", en:"Grammar: als or wenn"}, url:""}
+];
+
+/* ===================== 6. TRANSLATIONS ===================== */
+const LANGS = ["de","en","ar","ru","tr","es","fr"];
+const LANG_NAMES = {de:"Deutsch",en:"English",ar:"العربية",ru:"Русский",tr:"Türkçe",es:"Español",fr:"Français"};
+const LOCALES = {de:"de-DE",en:"en-GB",ar:"ar",ru:"ru-RU",tr:"tr-TR",es:"es-ES",fr:"fr-FR"};
+const TRANSLATIONS = {
+de:{voice:"Stimme",speed:"Tempo",auto:"Automatisch",main:"Hauptlösung:",today:"Heute",daily:"Arbeitsblatt",topics:"Themen",slang:"Slang",vid:"Videos",zoom:"Zoom",hi:"Deutsch lernen ohne Stress",dailyT:"Tages-Arbeitsblatt",level:"Niveau",streak:"Serie",solved:"Gelöst",open:"Heutiges Arbeitsblatt öffnen",newSheet:"Neues Übungsblatt erzeugen",backDaily:"Zum Tagesblatt",key:"Lösungen zeigen",print:"Drucken / Als PDF speichern",p1:"Teil 1: Grammatik & Lückentext",p2:"Teil 2: Slang & Alltag",p3:"Teil 3: Artikel & Präpositionen",p4:"Teil 4: Schreiben / Sprechen",check:"Prüfen",checkAll:"Alle prüfen",listen:"Anhören",ok:"Richtig!",no:"Noch nicht. Lösung: ",score:"Punkte",name:"Name",date:"Datum",stop:"Sag nicht nur:",ex:"Schreibe einen Beispielsatz:",all:"Alle",pron:"Aussprache",gram:"Grammatik",novid:"Noch kein Video. Trage einen Link in VIDEOS ein.",go:"Öffnen",copy:"Link kopieren",copied:"Kopiert!",ch:"Lernkanal",tg:"TikTok-Community-Gruppe",hub:"Hub-Seite",wl:"Warteliste für die Zoom-Gruppe",email:"E-Mail",lvl:"Aktuelles Deutschniveau",msg:"Nachricht (optional)",join:"Auf die Warteliste",sending:"Wird gesendet …",wok:"Danke! Du stehst auf der Warteliste.",werr:"Das hat leider nicht geklappt. Bitte versuche es später noch einmal.",zoomT:"Live-Lerngruppe per Zoom (A2 → B2)",zoomD:"Kleine Gruppe, entspannte Atmosphäre: Slang, Grammatik und Aussprache.",done:"Geschafft! Serie: ",extra:"Extra-Übung",wr:"Schreibe oder sprich 3–5 Sätze."},
+en:{voice:"Voice",speed:"Speed",auto:"Automatic",main:"main answer:",today:"Today",daily:"Worksheet",topics:"Topics",slang:"Slang",vid:"Videos",zoom:"Zoom",hi:"Learn German without stress",dailyT:"Daily worksheet",level:"Level",streak:"Streak",solved:"Solved",open:"Open today's worksheet",newSheet:"Generate new practice sheet",backDaily:"Back to daily sheet",key:"Show answer key",print:"Print / Save as PDF",p1:"Part 1: Grammar & fill-in-the-blank",p2:"Part 2: Slang & everyday phrases",p3:"Part 3: Articles & prepositions",p4:"Part 4: Writing / speaking",check:"Check",checkAll:"Check all",listen:"Listen",ok:"Correct!",no:"Not yet. Answer: ",score:"Score",name:"Name",date:"Date",stop:"STOP ONLY SAYING:",ex:"Write an example sentence:",all:"All",pron:"Pronunciation",gram:"Grammar",novid:"No video yet. Add a link to VIDEOS in the script.",go:"Open",copy:"Copy link",copied:"Copied!",ch:"Learning channel",tg:"TikTok community group",hub:"Hub page",wl:"Zoom group waitlist",email:"Email",lvl:"Current German level",msg:"Message (optional)",join:"Join the waitlist",sending:"Sending…",wok:"Thank you! You're on the waitlist.",werr:"Something went wrong. Please try again later.",zoomT:"Live study group on Zoom (A2 → B2)",zoomD:"Small group, relaxed atmosphere: slang, grammar and pronunciation.",done:"Done! Streak: ",extra:"Extra practice",wr:"Write or say 3–5 sentences."},
+ar:{voice:"الصوت",speed:"السرعة",auto:"تلقائي",main:"الإجابة الرئيسية:",today:"اليوم",daily:"ورقة العمل",topics:"المواضيع",slang:"العامية",vid:"فيديو",zoom:"زووم",hi:"تعلّم الألمانية بدون ضغط",dailyT:"ورقة العمل اليومية",level:"المستوى",streak:"أيام متتالية",solved:"تم حلّه",open:"افتح ورقة اليوم",newSheet:"إنشاء ورقة تدريب جديدة",backDaily:"العودة إلى ورقة اليوم",key:"إظهار الإجابات",print:"طباعة / حفظ PDF",p1:"الجزء 1: القواعد وملء الفراغات",p2:"الجزء 2: العامية والتعبيرات اليومية",p3:"الجزء 3: أدوات التعريف وحروف الجر",p4:"الجزء 4: كتابة / حديث",check:"تحقق",checkAll:"تحقق من الكل",listen:"استمع",ok:"صحيح!",no:"ليس بعد. الجواب: ",score:"النتيجة",name:"الاسم",date:"التاريخ",stop:"توقّف عن قول هذا فقط:",ex:"اكتب جملة مثال:",all:"الكل",pron:"النطق",gram:"القواعد",novid:"لا يوجد فيديو بعد. أضف رابطًا في VIDEOS.",go:"افتح",copy:"نسخ الرابط",copied:"تم النسخ!",ch:"قناة التعلّم",tg:"مجموعة تيك توك",hub:"صفحة الموقع",wl:"قائمة انتظار مجموعة زووم",email:"البريد الإلكتروني",lvl:"مستواك الحالي في الألمانية",msg:"رسالة (اختياري)",join:"انضم إلى قائمة الانتظار",sending:"جارٍ الإرسال…",wok:"شكرًا! تمت إضافتك إلى قائمة الانتظار.",werr:"حدث خطأ. حاول مرة أخرى لاحقًا.",zoomT:"مجموعة دراسة مباشرة عبر زووم (A2 → B2)",zoomD:"مجموعة صغيرة وأجواء مريحة: العامية والقواعد والنطق.",done:"أحسنت! الأيام المتتالية: ",extra:"تدريب إضافي",wr:"اكتب أو تحدّث بـ 3–5 جمل."},
+ru:{voice:"Голос",speed:"Скорость",auto:"Автоматически",main:"основной ответ:",today:"Сегодня",daily:"Лист",topics:"Темы",slang:"Сленг",vid:"Видео",zoom:"Zoom",hi:"Учи немецкий без стресса",dailyT:"Рабочий лист дня",level:"Уровень",streak:"Серия",solved:"Решено",open:"Открыть лист на сегодня",newSheet:"Новый тренировочный лист",backDaily:"Назад к листу дня",key:"Показать ответы",print:"Печать / PDF",p1:"Часть 1: Грамматика и пропуски",p2:"Часть 2: Сленг и повседневные фразы",p3:"Часть 3: Артикли и предлоги",p4:"Часть 4: Письмо / речь",check:"Проверить",checkAll:"Проверить всё",listen:"Слушать",ok:"Верно!",no:"Пока нет. Ответ: ",score:"Баллы",name:"Имя",date:"Дата",stop:"ХВАТИТ ГОВОРИТЬ ТОЛЬКО:",ex:"Напиши пример предложения:",all:"Все",pron:"Произношение",gram:"Грамматика",novid:"Видео пока нет. Добавь ссылку в VIDEOS.",go:"Открыть",copy:"Копировать ссылку",copied:"Скопировано!",ch:"Канал для учёбы",tg:"Группа сообщества в TikTok",hub:"Главная страница",wl:"Лист ожидания группы в Zoom",email:"Эл. почта",lvl:"Текущий уровень немецкого",msg:"Сообщение (необязательно)",join:"Записаться в лист ожидания",sending:"Отправка…",wok:"Спасибо! Ты в листе ожидания.",werr:"Что-то пошло не так. Попробуй позже.",zoomT:"Живая учебная группа в Zoom (A2 → B2)",zoomD:"Маленькая группа, спокойная атмосфера: сленг, грамматика и произношение.",done:"Готово! Серия: ",extra:"Дополнительная практика",wr:"Напиши или скажи 3–5 предложений."},
+tr:{voice:"Ses",speed:"Hız",auto:"Otomatik",main:"ana cevap:",today:"Bugün",daily:"Çalışma kâğıdı",topics:"Konular",slang:"Argo",vid:"Videolar",zoom:"Zoom",hi:"Stressiz Almanca öğren",dailyT:"Günlük çalışma kâğıdı",level:"Seviye",streak:"Seri",solved:"Çözülen",open:"Bugünün kâğıdını aç",newSheet:"Yeni alıştırma kâğıdı oluştur",backDaily:"Günlük kâğıda dön",key:"Cevapları göster",print:"Yazdır / PDF kaydet",p1:"Bölüm 1: Dilbilgisi ve boşluk doldurma",p2:"Bölüm 2: Argo ve günlük ifadeler",p3:"Bölüm 3: Artikel ve edatlar",p4:"Bölüm 4: Yazma / konuşma",check:"Kontrol et",checkAll:"Hepsini kontrol et",listen:"Dinle",ok:"Doğru!",no:"Henüz değil. Cevap: ",score:"Puan",name:"Ad",date:"Tarih",stop:"SADECE ŞUNU DEMEYİ BIRAK:",ex:"Bir örnek cümle yaz:",all:"Hepsi",pron:"Telaffuz",gram:"Dilbilgisi",novid:"Henüz video yok. VIDEOS'a bağlantı ekle.",go:"Aç",copy:"Bağlantıyı kopyala",copied:"Kopyalandı!",ch:"Öğrenme kanalı",tg:"TikTok topluluk grubu",hub:"Ana sayfa",wl:"Zoom grubu bekleme listesi",email:"E-posta",lvl:"Mevcut Almanca seviyen",msg:"Mesaj (isteğe bağlı)",join:"Bekleme listesine katıl",sending:"Gönderiliyor…",wok:"Teşekkürler! Bekleme listesindesin.",werr:"Bir hata oluştu. Lütfen sonra tekrar dene.",zoomT:"Zoom'da canlı çalışma grubu (A2 → B2)",zoomD:"Küçük grup, rahat ortam: argo, dilbilgisi ve telaffuz.",done:"Tamam! Seri: ",extra:"Ekstra alıştırma",wr:"3–5 cümle yaz ya da söyle."},
+es:{voice:"Voz",speed:"Velocidad",auto:"Automático",main:"respuesta principal:",today:"Hoy",daily:"Ficha",topics:"Temas",slang:"Jerga",vid:"Vídeos",zoom:"Zoom",hi:"Aprende alemán sin estrés",dailyT:"Ficha del día",level:"Nivel",streak:"Racha",solved:"Resueltos",open:"Abrir la ficha de hoy",newSheet:"Generar nueva ficha de práctica",backDaily:"Volver a la ficha del día",key:"Mostrar soluciones",print:"Imprimir / Guardar PDF",p1:"Parte 1: Gramática y huecos",p2:"Parte 2: Jerga y frases cotidianas",p3:"Parte 3: Artículos y preposiciones",p4:"Parte 4: Escribir / hablar",check:"Comprobar",checkAll:"Comprobar todo",listen:"Escuchar",ok:"¡Correcto!",no:"Aún no. Respuesta: ",score:"Puntos",name:"Nombre",date:"Fecha",stop:"DEJA DE DECIR SOLO:",ex:"Escribe una frase de ejemplo:",all:"Todos",pron:"Pronunciación",gram:"Gramática",novid:"Aún no hay vídeo. Añade un enlace en VIDEOS.",go:"Abrir",copy:"Copiar enlace",copied:"¡Copiado!",ch:"Canal de aprendizaje",tg:"Grupo de la comunidad en TikTok",hub:"Página principal",wl:"Lista de espera del grupo de Zoom",email:"Correo electrónico",lvl:"Nivel actual de alemán",msg:"Mensaje (opcional)",join:"Unirme a la lista de espera",sending:"Enviando…",wok:"¡Gracias! Ya estás en la lista de espera.",werr:"Algo salió mal. Inténtalo de nuevo más tarde.",zoomT:"Grupo de estudio en vivo por Zoom (A2 → B2)",zoomD:"Grupo pequeño y ambiente relajado: jerga, gramática y pronunciación.",done:"¡Listo! Racha: ",extra:"Práctica extra",wr:"Escribe o di 3–5 frases."},
+fr:{voice:"Voix",speed:"Vitesse",auto:"Automatique",main:"réponse principale :",today:"Aujourd'hui",daily:"Fiche",topics:"Thèmes",slang:"Argot",vid:"Vidéos",zoom:"Zoom",hi:"Apprends l'allemand sans stress",dailyT:"Fiche du jour",level:"Niveau",streak:"Série",solved:"Résolus",open:"Ouvrir la fiche du jour",newSheet:"Générer une nouvelle fiche d'entraînement",backDaily:"Retour à la fiche du jour",key:"Afficher les corrigés",print:"Imprimer / Enregistrer en PDF",p1:"Partie 1 : Grammaire et textes à trous",p2:"Partie 2 : Argot et expressions du quotidien",p3:"Partie 3 : Articles et prépositions",p4:"Partie 4 : Écrire / parler",check:"Vérifier",checkAll:"Tout vérifier",listen:"Écouter",ok:"Correct !",no:"Pas encore. Réponse : ",score:"Score",name:"Nom",date:"Date",stop:"ARRÊTE DE DIRE SEULEMENT :",ex:"Écris une phrase d'exemple :",all:"Tout",pron:"Prononciation",gram:"Grammaire",novid:"Pas encore de vidéo. Ajoute un lien dans VIDEOS.",go:"Ouvrir",copy:"Copier le lien",copied:"Copié !",ch:"Chaîne d'apprentissage",tg:"Groupe communautaire TikTok",hub:"Page d'accueil",wl:"Liste d'attente du groupe Zoom",email:"E-mail",lvl:"Niveau d'allemand actuel",msg:"Message (facultatif)",join:"Rejoindre la liste d'attente",sending:"Envoi…",wok:"Merci ! Tu es sur la liste d'attente.",werr:"Une erreur s'est produite. Réessaie plus tard.",zoomT:"Groupe d'étude en direct sur Zoom (A2 → B2)",zoomD:"Petit groupe, ambiance détendue : argot, grammaire et prononciation.",done:"Terminé ! Série : ",extra:"Entraînement supplémentaire",wr:"Écris ou dis 3–5 phrases."}
+};
+
+/*ENGINE-START*/
+/* ===================== 7. DAILY WORKSHEET ENGINE (no need to edit) =====================
+   Seeded PRNG: same date + level = same sheet for everyone. Level filter includes everything up to the chosen level. */
+const LEVELS = ["A2","B1","B2"];
+const rank = l => LEVELS.indexOf(l);
+const iso = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function hashSeed(str){ let h=2166136261; for(const c of str){ h^=c.charCodeAt(0); h=Math.imul(h,16777619); } return h>>>0; }
+function mulberry32(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function shuffle(arr,r){ const a=arr.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+/* variation rule: at most maxPer items from the same topic, so every sheet mixes topics */
+function pickN(pool,n,r,maxPer){
+  const out=[], cnt={};
+  for(const x of shuffle(pool,r)){ if(out.length>=n) break; if((cnt[x.t]||0)>=maxPer) continue; cnt[x.t]=(cnt[x.t]||0)+1; out.push(x); }
+  for(const x of shuffle(pool,r)){ if(out.length>=n) break; if(!out.includes(x)) out.push(x); }
+  return out;
+}
+function buildSheet(dateStr, level, salt){
+  const r = mulberry32(hashSeed(dateStr+"|"+level+"|"+salt));
+  const ok = l => level==="Mix" || rank(l)<=rank(level);
+  const items = drill => GRAMMAR_BANK.filter(tp=>!!tp.drill===drill && ok(tp.lvl)).flatMap(tp=>tp.items.map((q,i)=>({id:tp.id+i,t:tp.id,s:q.s,a:q.a,ok:q.ok||[]})));
+  const slang = SLANG_BANK.filter(x=>ok(x.lvl)), prompts = SPEAKING_PROMPTS.filter(x=>ok(x.lvl));
+  return {date:dateStr, level, salt,
+    p1: pickN(items(false),5,r,2), p2: shuffle(slang.length?slang:SLANG_BANK,r).slice(0,2),
+    p3: pickN(items(true),4,r,2), p4: shuffle(prompts.length?prompts:SPEAKING_PROMPTS,r)[0]};
+}
+const sigOf = s => s.p1.concat(s.p3).map(x=>x.id).join()+"|"+s.p2.map(x=>x.say).join()+"|"+s.p4.de;
+function generateDailyWorksheet(dateString, level){
+  let s = buildSheet(dateString, level, 0);
+  const p = new Date(dateString+"T12:00:00"); p.setDate(p.getDate()-1);
+  if(sigOf(s)===sigOf(buildSheet(iso(p), level, 0))) s = buildSheet(dateString, level, 1);   // never the same sheet two days in a row
+  return s;
+}
+/*ENGINE-END*/
+
+/* ===================== 8. APP CODE (no need to edit) ===================== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+const BANK_TOTAL = GRAMMAR_BANK.reduce((n,tp)=>n+tp.items.length,0);
+let lang = localStorage.getItem("lang"); if(!LANGS.includes(lang)) lang = "de";
+let level = localStorage.getItem("level"); if(!["A2","B1","B2","Mix"].includes(level)) level = "Mix";
+let done; try{ done = JSON.parse(localStorage.getItem("done")||"[]"); }catch(e){ done = []; }
+let mode = "daily", sheet = null, ans = {}, vidF = "all", slangF = "all";
+const t = k => (TRANSLATIONS[lang]&&TRANSLATIONS[lang][k]) || TRANSLATIONS.en[k];
+const li = () => LANGS.indexOf(lang);
+const pick = o => o[lang] || o.en || o.de;
+const longDate = d => new Date(d+"T12:00:00").toLocaleDateString(LOCALES[lang],{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+const TABS = [["today","⌂"],["daily","✎"],["topics","☰"],["slang","❝"],["vid","▶"],["zoom","◉"]];
+
+/* --- German text-to-speech: picks the most natural German voice available --- */
+let voice = null, voicePref = localStorage.getItem("voice")||"", RATE = parseFloat(localStorage.getItem("rate"))||0.9;
+const hasTTS = "speechSynthesis" in window;
+const germanVoices = () => hasTTS ? speechSynthesis.getVoices().filter(v=>/^de/i.test(v.lang)) : [];
+function pickVoice(){
+  if(!hasTTS) return;
+  const vs = germanVoices();
+  const sc = v => (/natural|neural|premium|enhanced|online/i.test(v.name)?4:0)+(/google|microsoft|anna|petra|markus|yannick/i.test(v.name)?2:0)+(/de[-_]DE/i.test(v.lang)?1:0);
+  voice = vs.find(v=>v.name===voicePref)                                                            // 1. the voice picked on the Today page
+       || (CONFIG.voiceName && vs.find(v=>v.name.toLowerCase().includes(CONFIG.voiceName.toLowerCase())))   // 2. CONFIG.voiceName
+       || vs.slice().sort((a,b)=>sc(b)-sc(a))[0] || null;                                           // 3. best guess
+}
+const fixPron = s => Object.keys(PRONUNCIATION).reduce((x,k)=>x.replace(new RegExp("\\b"+k+"\\b","gi"),PRONUNCIATION[k]), s);
+if(hasTTS){ pickVoice(); speechSynthesis.onvoiceschanged = () => { pickVoice(); renderToday(); }; }
+function speak(text, after){
+  if(!("speechSynthesis" in window)) return;
+  const u = new SpeechSynthesisUtterance(fixPron(text)); u.lang = "de-DE"; u.rate = RATE; if(voice) u.voice = voice;
+  if(after) u.onend = after;
+  speechSynthesis.speak(u);
+}
+function speakBlank(before, after){        // reads the sentence with a pause at the blank
+  if(!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const rest = () => after && setTimeout(()=>speak(after), 1100);
+  before ? speak(before, rest) : rest();
+}
+
+/* --- your own recorded voice, with computer voice as fallback --- */
+const slug = s => s.toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+let clip = null;
+function playClip(text, fallback){
+  if("speechSynthesis" in window) speechSynthesis.cancel();
+  if(clip){ clip.pause(); clip = null; }
+  if(!CONFIG.ownVoice) return fallback();
+  const a = new Audio(CONFIG.audioFolder+slug(text)+"."+CONFIG.audioExt); clip = a;
+  let fell = false; const fb = () => { if(!fell){ fell = true; fallback(); } };
+  a.addEventListener("error", fb);                                   // no recording found
+  a.play().catch(err=>{ if(err.name!=="NotAllowedError") fb(); });
+}
+function allPhrases(){                                               // every phrase that can be read aloud
+  const out = [];
+  GRAMMAR_BANK.forEach(tp=>tp.items.forEach(q=>out.push({text:q.s, note:"say the sentence and pause where the blank is"})));
+  SLANG_BANK.forEach(g=>g.items.forEach(it=>out.push({text:it[0], note:""})));
+  return out;
+}
+
+/* --- streak and progress --- */
+const getStreak = () => { try{ return JSON.parse(localStorage.getItem("streak")||"{}"); }catch(e){ return {}; } };
+const yesterday = () => { const y=new Date(); y.setDate(y.getDate()-1); return iso(y); };
+function shownStreak(){ const s=getStreak(); return (s.last===iso(new Date())||s.last===yesterday()) ? (s.n||0) : 0; }
+function completeDaily(){
+  if(sheet.done) return; sheet.done = 1;
+  const s = getStreak(), today = iso(new Date());
+  if(s.last!==today) localStorage.setItem("streak", JSON.stringify({last:today, n: s.last===yesterday() ? (s.n||0)+1 : 1}));
+  $("#msgDone").textContent = "✓ "+t("done")+shownStreak(); renderToday();
+}
+function newDailySheet(){ sheet = generateDailyWorksheet(iso(new Date()), level); mode = "daily"; ans = {}; }
+
+/* --- rendering --- */
+function show(id){
+  document.querySelectorAll("main>section").forEach(s=>s.classList.toggle("on", s.id===id));
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on", b.dataset.go===id));
+  window.scrollTo(0,0);
+}
+const levelChips = () => ["A2","B1","B2","Mix"].map(l=>`<button class="chip${l===level?" on":""}" data-lv="${l}">${l}</button>`).join("");
+function renderNav(){ $("#nav").innerHTML = TABS.map(([id,ic])=>`<button data-go="${id}"><span aria-hidden="true">${ic}</span>${t(id==="daily"?"daily":id)}</button>`).join(""); }
+function renderToday(){
+  const today = iso(new Date());
+  $("#today").innerHTML = `<div class="card c0"><div class="big">SPRACHKURS_2002</div><div>${t("hi")} · A2 → B2</div>
+   <div class="stats"><div>${t("streak")}<b>${shownStreak()}</b></div><div>${t("solved")}<b>${done.length}/${BANK_TOTAL}</b></div></div>
+   <b>${t("level")}</b><div class="chips" style="margin:6px 0 0">${levelChips()}</div>
+   ${hasTTS?`<div class="ctl" style="margin:12px 0 0"><label>${t("voice")}: <select id="voiceSel"><option value="">${t("auto")}</option>${germanVoices().map(v=>`<option value="${esc(v.name)}"${v.name===voicePref?" selected":""}>${esc(v.name)}</option>`).join("")}</select></label>
+   <label>${t("speed")}: <select id="rateSel">${[["0.7","0.7×"],["0.9","0.9×"],["1","1×"]].map(([v,l])=>`<option value="${v}"${parseFloat(v)===RATE?" selected":""}>${l}</option>`).join("")}</select></label></div>`:""}</div>
+   <button class="card c3 cta" data-go="daily"><div class="big">${t("dailyT")}</div><div>${longDate(today)}</div><div style="margin-top:8px"><span class="btn">${t("open")}</span></div></button>
+   <div class="grid">${[["topics","c1"],["slang","c2"],["vid","c0"],["zoom","c3"]].map(([id,c],i)=>`<button class="card ${c}" data-go="${id}"><span class="n">${i+1}</span>${t(id)}</button>`).join("")}</div>`;
+}
+/* one fill-in-the-blank row. kind "sheet" = auto-checks on change; "topic" = has its own Check button */
+function qHTML(q,n,kind){
+  const [a,b] = q.s.split("____");
+  return `<div class="q" data-id="${q.id}" data-s="${esc(q.s)}" data-a="${esc(q.a)}" data-ok="${esc((q.ok||[]).join("|"))}" data-b="${esc(a.trim())}" data-f="${esc(b.trim())}">
+   <span class="de"><span class="n">${n}.</span>${a}<input class="blank" data-k="${q.id}" value="${esc(ans[q.id]||"")}" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${n}">${b}</span>
+   ${kind==="sheet"?`<span class="k">(${[q.a,...(q.ok||[])].join(" / ")})</span>`:`<button class="btn chk">${t("check")}</button>`}
+   <button class="btn o lis np" aria-label="${t("listen")}">🔊${kind==="sheet"?"":" "+t("listen")}</button> <span class="fb np"></span></div>`;
+}
+function renderSheet(){
+  const s = sheet; if(!s) return;
+  const slangHTML = s.p2.map((g,gi)=>`<div class="stop"><span class="x">✕</span><s class="de">„${g.say}“</s></div>`+g.items.map((it,j)=>`
+   <div class="card c${j}"><div class="alt"><span class="n">${j+1}.</span><div class="t"><b class="de">${it[0]}</b>${lang==="de"?"":`<div class="mean">${it[1][li()-1]}</div>`}</div>
+   <button class="btn o np" data-say="${esc(it[0])}" aria-label="${t("listen")}">🔊</button></div></div>`).join("")+
+   `<div>${t("ex")}<input class="free de" data-k="ex${gi}" value="${esc(ans["ex"+gi]||"")}"></div>`).join("");
+  $("#paper").className = $("#keyChk").checked ? "show" : "";
+  $("#paper").innerHTML = `<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px"><b class="big">SPRACHKURS_2002</b><small>@sprachkurs_2002</small></div>
+   <h2 style="margin:8px 0 0">${mode==="daily"?t("dailyT"):t("extra")}</h2>
+   <div class="nd"><span>${t("name")}:</span><span>${t("date")}: ${longDate(s.date)}</span><span>${t("level")}: ${s.level}</span></div>
+   <h3>${t("p1")}</h3>${s.p1.map((q,i)=>qHTML(q,i+1,"sheet")).join("")}
+   <h3>${t("p2")}</h3>${slangHTML}
+   <h3>${t("p3")}</h3>${s.p3.map((q,i)=>qHTML(q,i+1,"sheet")).join("")}
+   <h3>${t("p4")}</h3><p class="de" style="font-weight:700;margin:4px 0">${s.p4.de}</p><p class="note np">${t("wr")}</p>
+   <textarea class="ruled de" data-k="p4">${esc(ans.p4||"")}</textarea>`;
+  $("#lvChips2").innerHTML = levelChips();
+  $("#backBtn").style.display = mode==="daily" ? "none" : "";
+  $("#msgDone").textContent = s.done ? "✓ "+t("done")+shownStreak() : "";
+  updateScore();
+}
+function renderTopics(){
+  $("#topicList").innerHTML = GRAMMAR_BANK.map((tp,i)=>{
+    const sc = tp.items.filter((_,j)=>done.includes(tp.id+j)).length;
+    return `<div class="card c${i%4}"><h3 class="de" style="margin:0;font-size:1.2rem">${tp.title}<span class="lv">${tp.lvl}</span></h3><p class="exp">${tp.exp[li()]}</p>`+
+     tp.items.map((q,j)=>qHTML({id:tp.id+j,s:q.s,a:q.a,ok:q.ok||[]},j+1,"topic")).join("")+
+     `<b>${t("score")}: <span class="sc">${sc}</span> / ${tp.items.length}</b></div>`;
+  }).join("");
+}
+function renderSlang(){
+  const lvls = [...new Set(SLANG_BANK.map(x=>x.lvl))].sort();
+  $("#slangChips").innerHTML = ["all",...lvls].map(c=>`<button class="chip${c===slangF?" on":""}" data-sf="${c}">${c==="all"?t("all"):c}</button>`).join("");
+  $("#slangList").innerHTML = SLANG_BANK.filter(g=>slangF==="all"||g.lvl===slangF).map(g=>`<div class="stop"><span class="x">✕</span><s class="de">„${g.say}“</s><span class="lv">${g.lvl}</span></div>`+
+   g.items.map((it,j)=>`<div class="card c${j}"><div class="alt"><span class="n">${j+1}.</span><div class="t"><b class="de">${it[0]}</b>${lang==="de"?"":`<div class="mean">${it[1][li()-1]}</div>`}
+    <div class="note">${lang==="de"?it[2][0]:it[2][1]}</div></div><button class="btn o" data-say="${esc(it[0])}" aria-label="${t("listen")}">🔊</button></div></div>`).join("")).join("");
+}
+function renderVideos(){
+  $("#vidChips").innerHTML = ["all","gram","pron"].map(c=>`<button class="chip${c===vidF?" on":""}" data-vf="${c}">${t(c)}</button>`).join("");
+  $("#vidList").innerHTML = VIDEOS.filter(v=>vidF==="all"||v.cat===vidF).map((v,i)=>{
+    const u = v.url;
+    const media = !u ? `<p class="note">${t("novid")}</p>` : /\.mp4($|\?)/i.test(u) ? `<video controls preload="none" src="${u}"></video>` : `<iframe src="${u}" title="${esc(pick(v.title))}" allowfullscreen loading="lazy"></iframe>`;
+    return `<div class="card vid c${i%4}"><b class="de">${pick(v.title)}</b> <small>· ${t(v.cat)}</small>${media}</div>`;
+  }).join("");
+}
+function renderZoom(){
+  const card = (c,title,url,link) => `<div class="card ${c}"><b>${title}</b><p class="url de">${url}</p>
+   <a class="btn" href="${link}" target="_blank" rel="noopener">${t("go")}</a> <button class="btn o" data-copy="${link}">${t("copy")}</button></div>`;
+  $("#zoomList").innerHTML = `<div class="card c1"><b class="big" style="font-size:1.2rem">${t("zoomT")}</b><p style="margin:6px 0 0">${t("zoomD")}</p></div>
+   <form id="wlForm" class="card c3 f"><b>${t("wl")}</b>
+    <label for="wlN">${t("name")}</label><input id="wlN" name="name" required autocomplete="name">
+    <label for="wlE">${t("email")}</label><input id="wlE" name="email" type="email" dir="ltr" required autocomplete="email">
+    <label for="wlL">${t("lvl")}</label><select id="wlL" name="level" dir="ltr"><option>A2</option><option>B1</option><option>B2</option></select>
+    <label for="wlM">${t("msg")}</label><textarea id="wlM" name="message"></textarea>
+    <input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn" type="submit">${t("join")}</button><p class="st" id="wlSt" role="status" aria-live="polite"></p></form>`+
+   card("c0",t("ch"),CONFIG.handle,CONFIG.channelUrl)+card("c1",t("tg"),CONFIG.communityUrl,CONFIG.communityUrl)+card("c2",t("hub"),CONFIG.hubUrl,CONFIG.hubUrl);
+}
+function renderRec(){                       // teacher tool: open the app with #recordings at the end of the URL
+  const ph = allPhrases();
+  $("#recList").innerHTML = `<div class="card c1"><b>${ph.length} files</b><p class="note" style="opacity:1">Record each line in your own voice, save as <b>.${CONFIG.audioExt}</b>, and upload the files to the <b>${CONFIG.audioFolder}</b> folder next to index.html. File names must match exactly. Missing files use the computer voice.</p></div>`+
+   ph.map((x,i)=>`<div class="card c${i%4}" style="padding:10px"><span class="de"><b>${esc(x.text)}</b></span><div class="url">${CONFIG.audioFolder}${slug(x.text)}.${CONFIG.audioExt}</div>${x.note?`<div class="note">${x.note}</div>`:""}</div>`).join("");
+}
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang==="ar" ? "rtl" : "ltr";   // German content stays LTR via .de
+  document.querySelectorAll("[data-i]").forEach(e=>e.textContent = t(e.dataset.i));
+  renderNav(); renderToday(); renderSheet(); renderTopics(); renderSlang(); renderVideos(); renderZoom(); renderRec();
+  const on = document.querySelector("main>section.on"); show(on ? on.id : "today");
+}
+
+/* --- checking answers --- */
+function checkQ(q){
+  const inp = q.querySelector("input"), fb = q.querySelector(".fb");
+  const val = inp.value.trim().toLowerCase();
+  const accepted = [q.dataset.a, ...(q.dataset.ok ? q.dataset.ok.split("|") : [])].map(x=>x.toLowerCase());
+  const right = accepted.includes(val), other = right && val !== q.dataset.a.toLowerCase();   // other = a different, also correct answer
+  inp.classList.toggle("good", right); inp.classList.toggle("bad", !right);
+  fb.className = "fb np" + (right ? "" : " w");
+  fb.textContent = right ? "✓ "+t("ok")+(other ? " ("+t("main")+" "+q.dataset.a+")" : "") : "✕ "+t("no")+q.dataset.a;
+  q.dataset.chk = "1";
+  if(right && !done.includes(q.dataset.id)){ done.push(q.dataset.id); localStorage.setItem("done", JSON.stringify(done)); renderToday(); }
+  const card = q.closest(".card");
+  if(card && card.querySelector(".sc")) card.querySelector(".sc").textContent = [...card.querySelectorAll(".q")].filter(x=>done.includes(x.dataset.id)).length;
+  updateScore();
+}
+function updateScore(){
+  const qs = [...document.querySelectorAll("#paper .q")];
+  $("#sc").textContent = t("score")+": "+qs.filter(q=>q.querySelector("input").classList.contains("good")).length+" / "+qs.length;
+  if(mode==="daily" && sheet && qs.length && qs.every(q=>q.dataset.chk)) completeDaily();
+}
+
+/* --- events --- */
+document.addEventListener("click", e=>{
+  const g = e.target.closest("[data-go]"); if(g) return show(g.dataset.go);
+  const lv = e.target.closest("[data-lv]");
+  if(lv){ level = lv.dataset.lv; localStorage.setItem("level", level); newDailySheet(); renderToday(); return renderSheet(); }
+  const sf = e.target.closest("[data-sf]"); if(sf){ slangF = sf.dataset.sf; return renderSlang(); }
+  const vf = e.target.closest("[data-vf]"); if(vf){ vidF = vf.dataset.vf; return renderVideos(); }
+  const s = e.target.closest("[data-say]"); if(s) return playClip(s.dataset.say, ()=>speak(s.dataset.say));
+  const c = e.target.closest("[data-copy]");
+  if(c){
+    const ok = () => { c.textContent = t("copied"); setTimeout(()=>c.textContent=t("copy"),1500); };
+    if(navigator.clipboard) navigator.clipboard.writeText(c.dataset.copy).then(ok,()=>{});
+    else { const a=document.createElement("textarea"); a.value=c.dataset.copy; document.body.appendChild(a); a.select(); document.execCommand("copy"); a.remove(); ok(); }
+    return;
+  }
+  const q = e.target.closest(".q");
+  if(q && e.target.closest(".lis")) return playClip(q.dataset.s, ()=>speakBlank(q.dataset.b, q.dataset.f));
+  if(q && e.target.closest(".chk")) checkQ(q);
+});
+document.addEventListener("change", e=>{
+  if(e.target.id!=="voiceSel" && e.target.id!=="rateSel") return;
+  if(e.target.id==="voiceSel"){ voicePref = e.target.value; localStorage.setItem("voice", voicePref); }
+  else { RATE = parseFloat(e.target.value); localStorage.setItem("rate", RATE); }
+  pickVoice(); speechSynthesis.cancel(); speak("Ich verstehe nur Bahnhof! Ich bin total happy!");
+});
+document.addEventListener("input", e=>{ const k=e.target.dataset&&e.target.dataset.k; if(k) ans[k]=e.target.value; });
+document.addEventListener("change", e=>{ if(e.target.classList.contains("blank") && e.target.closest("#paper")) checkQ(e.target.closest(".q")); });
+document.addEventListener("keydown", e=>{
+  if(e.key!=="Enter" || !e.target.classList.contains("blank")) return;
+  const q = e.target.closest(".q"); if(q.querySelector(".chk")) q.querySelector(".chk").click(); else checkQ(q);
+});
+document.addEventListener("submit", async e=>{
+  if(e.target.id!=="wlForm") return;
+  e.preventDefault();
+  const f = e.target, btn = f.querySelector("button[type=submit]"), st = $("#wlSt");
+  btn.disabled = true; st.className = "st"; st.textContent = t("sending");
+  try{
+    const r = await fetch(CONFIG.waitlistEndpoint, {method:"POST", headers:{"Accept":"application/json"}, body:new FormData(f)});
+    if(!r.ok){                                   // read Formspree's own reason so problems are easy to find
+      let why = ""; try{ const j = await r.json(); console.log("Formspree response:", j); why = (j.errors||[]).map(x=>(x.field?x.field+" ":"")+(x.message||x.code||"")).join("; ")||j.error||""; }catch(x){}
+      throw new Error("HTTP "+r.status+(why?": "+why:""));
+    }
+    f.reset(); st.textContent = "✓ "+t("wok");
+  }catch(err){
+    console.error("Waitlist error:", err);
+    st.className = "st e";
+    const hint = location.protocol==="file:" ? " (file://: open the page via GitHub Pages)" : (err && err.message && err.message!=="Failed to fetch" ? " ("+err.message+")" : " (network / blocked?)");
+    st.textContent = "✕ "+t("werr")+hint;
+  }
+  btn.disabled = false;
+});
+$("#langSel").innerHTML = LANGS.map(l=>`<option value="${l}">${LANG_NAMES[l]}</option>`).join("");
+$("#langSel").value = lang;
+$("#langSel").addEventListener("change", e=>{ lang = e.target.value; localStorage.setItem("lang", lang); applyLang(); });
+$("#keyChk").addEventListener("change", ()=>$("#paper").classList.toggle("show", $("#keyChk").checked));
+$("#allBtn").addEventListener("click", ()=>document.querySelectorAll("#paper .q").forEach(checkQ));
+$("#printBtn").addEventListener("click", ()=>window.print());
+$("#backBtn").addEventListener("click", ()=>{ newDailySheet(); renderSheet(); });
+$("#newBtn").addEventListener("click", ()=>{        // extra random practice sheet (not date-seeded, does not count for the streak)
+  mode = "extra"; ans = {}; sheet = buildSheet(iso(new Date()), level, "x"+Math.random().toString(36).slice(2)); renderSheet();
+});
+document.addEventListener("visibilitychange", ()=>{   // new day while the app was open: rotate to the new daily sheet
+  if(!document.hidden && mode==="daily" && sheet && sheet.date!==iso(new Date())){ newDailySheet(); renderSheet(); renderToday(); }
+});
+newDailySheet(); applyLang(); show(location.hash==="#recordings" ? "rec" : "today");
+</script>
+<script>
+/* Supabase connection test */
+(async () => {
+  const box = document.createElement("div");
+  box.className = "card c1";
+  box.textContent = "Supabase: connecting…";
+  document.querySelector("main").prepend(box);
+  try {
+    const r = await fetch(
+      "https://dzlqxlseovikpinrfaqn.supabase.co/rest/v1/todos?select=title&limit=1",
+      { headers: { apikey: "sb_publishable_vEoVPylH6RTf-cT5nEn0DQ_iAp3JtUt" } }
+    );
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const rows = await r.json();
+    box.textContent = rows.length
+      ? "✓ Supabase: " + rows[0].title
+      : "Connected, but no row found.";
+  } catch (e) {
+    box.textContent = "✕ Supabase: " + e.message;
+  }
+})();
+</script>
+</body>
+</html>
